@@ -1,0 +1,10 @@
+{
+  "id": "{{PLUGIN_ID}}",
+  "name": "{{PLUGIN_NAME}}",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "{{DESCRIPTION}}",
+  "author": "{{AUTHOR}}",
+  "authorUrl": "https://github.com/{{AUTHOR}}",
+  "isDesktopOnly": {{IS_DESKTOP_ONLY}}
+}

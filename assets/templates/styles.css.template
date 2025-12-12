@@ -1,0 +1,28 @@
+/* {{PLUGIN_NAME}} Styles */
+
+/* Settings tab styles */
+.{{PLUGIN_ID}}-settings {
+  padding: 10px;
+}
+
+.{{PLUGIN_ID}}-settings h1 {
+  margin-bottom: 20px;
+}
+
+/* Modal styles */
+.{{PLUGIN_ID}}-modal {
+  padding: 20px;
+}
+
+.{{PLUGIN_ID}}-modal .modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Notice styles */
+.{{PLUGIN_ID}}-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

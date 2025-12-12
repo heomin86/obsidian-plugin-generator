@@ -1,0 +1,40 @@
+# {{PLUGIN_NAME}}
+
+{{DESCRIPTION}}
+
+## Features
+
+{{FEATURES}}
+
+## Installation
+
+### From Release (Recommended)
+
+1. Download `main.js`, `manifest.json`, and `styles.css` from the latest release
+2. Create folder: `VaultFolder/.obsidian/plugins/{{PLUGIN_ID}}/`
+3. Copy downloaded files to the folder
+4. Restart Obsidian
+5. Enable the plugin in Settings → Community plugins
+
+### Manual Build
+
+```bash
+git clone https://github.com/{{AUTHOR}}/{{PLUGIN_ID}}.git
+cd {{PLUGIN_ID}}
+npm install
+npm run build
+```
+
+## Usage
+
+{{USAGE}}
+
+## Configuration
+
+Open plugin settings to configure:
+
+{{SETTINGS_DESCRIPTION}}
+
+## License
+
+MIT License

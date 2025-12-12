@@ -1,0 +1,91 @@
+import { Plugin, Notice, PluginSettingTab, Setting, App } from 'obsidian';
+
+// ==================== Settings Interface ====================
+interface {{PLUGIN_CLASS}}Settings {
+  // TODO: Define your settings
+  exampleSetting: string;
+}
+
+const DEFAULT_SETTINGS: {{PLUGIN_CLASS}}Settings = {
+  exampleSetting: 'default value',
+};
+
+// ==================== Main Plugin Class ====================
+export default class {{PLUGIN_CLASS}} extends Plugin {
+  settings: {{PLUGIN_CLASS}}Settings;
+
+  async onload(): Promise<void> {
+    console.log('Loading {{PLUGIN_NAME}}');
+
+    // Load settings
+    await this.loadSettings();
+
+    // Add settings tab
+    this.addSettingTab(new {{PLUGIN_CLASS}}SettingTab(this.app, this));
+
+    // Register commands
+    this.addCommand({
+      id: 'example-command',
+      name: 'Example Command',
+      callback: () => {
+        new Notice('{{PLUGIN_NAME}} command executed!');
+      },
+    });
+
+    // Register file menu (right-click on file)
+    this.registerEvent(
+      this.app.workspace.on('file-menu', (menu, file) => {
+        menu.addItem((item) => {
+          item
+            .setTitle('{{PLUGIN_NAME}} Action')
+            .setIcon('file-text')
+            .onClick(async () => {
+              new Notice(`Action on ${file.name}`);
+            });
+        });
+      })
+    );
+  }
+
+  async onunload(): Promise<void> {
+    console.log('Unloading {{PLUGIN_NAME}}');
+  }
+
+  async loadSettings(): Promise<void> {
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+  }
+
+  async saveSettings(): Promise<void> {
+    await this.saveData(this.settings);
+  }
+}
+
+// ==================== Settings Tab ====================
+class {{PLUGIN_CLASS}}SettingTab extends PluginSettingTab {
+  plugin: {{PLUGIN_CLASS}};
+
+  constructor(app: App, plugin: {{PLUGIN_CLASS}}) {
+    super(app, plugin);
+    this.plugin = plugin;
+  }
+
+  display(): void {
+    const { containerEl } = this;
+    containerEl.empty();
+
+    containerEl.createEl('h1', { text: '{{PLUGIN_NAME}} Settings' });
+
+    new Setting(containerEl)
+      .setName('Example Setting')
+      .setDesc('This is an example setting')
+      .addText((text) =>
+        text
+          .setPlaceholder('Enter value')
+          .setValue(this.plugin.settings.exampleSetting)
+          .onChange(async (value) => {
+            this.plugin.settings.exampleSetting = value;
+            await this.plugin.saveSettings();
+          })
+      );
+  }
+}
